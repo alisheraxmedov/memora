@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/photo_look.dart';
+import '../../drawing/frames/frame_art.dart';
 
 /// A photo from the phone filling its box, decoded no taller than
 /// [decodeHeight] pixels. The size is fixed so that a box that grows or
@@ -15,8 +16,6 @@ class PhotoImage extends StatelessWidget {
     this.look = const PhotoLook(),
   });
 
-  /// So few pixels that the photo looks out of focus when it is large.
-  static const int backdropHeight = 20;
   static const int thumbnailHeight = 240;
   static const int tileHeight = 480;
   static const int previewHeight = 1280;
@@ -38,7 +37,7 @@ class PhotoImage extends StatelessWidget {
       height: double.infinity,
       gaplessPlayback: true,
       excludeFromSemantics: true,
-      filterQuality: decodeHeight == backdropHeight
+      filterQuality: decodeHeight == FrameArt.backdropHeight
           ? FilterQuality.high
           : FilterQuality.medium,
       errorBuilder: (_, _, _) =>

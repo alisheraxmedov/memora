@@ -381,9 +381,10 @@ void main() {
         await tester.tapAndPump(find.text('Tayyor'));
 
         // Assert
+        final slideshow = preview(tester).slideshow;
         expect(
-          preview(tester).slideshow.commonAnimation,
-          PhotoAnimation.pendulum,
+          {for (var i = 0; i < slideshow.length; i++) slideshow.animationOf(i)},
+          {PhotoAnimation.pendulum},
         );
       });
     });

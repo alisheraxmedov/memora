@@ -52,12 +52,16 @@ void main() {
       await tester.tapAndPump(find.bySemanticsLabel('$number-rasm'));
     }
 
+    /// Closes the text dialog with its Done button.
+    Future<void> tapDone(WidgetTester tester, [String label = 'Tayyor']) =>
+        tester.tapAndPump(
+          find.descendant(of: find.byType(Dialog), matching: find.text(label)),
+        );
+
     Future<void> addText(WidgetTester tester, String text) async {
       await tester.tapAndPump(find.text('Matn'));
       await tester.enterText(find.byType(TextField), text);
-      await tester.tapAndPump(
-        find.descendant(of: find.byType(Dialog), matching: find.text('Tayyor')),
-      );
+      await tapDone(tester);
     }
 
     testWidgets('should put the text on the photo when it is written', (
@@ -253,9 +257,7 @@ void main() {
       await tester.tapAndPump(find.bySemanticsLabel('3-rasm'));
       await tester.tapAndPump(find.text('Matn qoʻshish'));
       await tester.enterText(find.byType(TextField), 'Salom');
-      await tester.tapAndPump(
-        find.descendant(of: find.byType(Dialog), matching: find.text('Tayyor')),
-      );
+      await tapDone(tester);
       await tester.tapAndPump(find.text('Tayyor'));
       await tester.tapAndPump(find.text('Videoni tayyorlash'));
 
@@ -288,9 +290,7 @@ void main() {
       // Act
       await tester.tapAndPump(handle(OverlayHandle.edit));
       await tester.enterText(find.byType(TextField), 'Xayr');
-      await tester.tapAndPump(
-        find.descendant(of: find.byType(Dialog), matching: find.text('Tayyor')),
-      );
+      await tapDone(tester);
 
       // Assert
       expect(onCanvas(find.text('Xayr')), findsOneWidget);
@@ -355,22 +355,13 @@ void main() {
       tester,
     ) async {
       // Arrange
-      fakes.settings.language = null;
-      tester.platformDispatcher
-        ..localesTestValue = const [Locale('ru')]
-        ..textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
-      await tester.pumpEditor(fakes);
-      tester.view.physicalSize = const Size(320, 568);
-      await tester.pickPhotos(fakes, 3, button: 'Выбрать фото');
+      await tester.pumpSmallRussianEditor(fakes);
 
       // Act
       await tester.tapAndPump(find.bySemanticsLabel('Фото 2'));
       await tester.tapAndPump(find.text('Текст'));
       await tester.enterText(find.byType(TextField), 'Привет');
-      await tester.tapAndPump(
-        find.descendant(of: find.byType(Dialog), matching: find.text('Готово')),
-      );
+      await tapDone(tester, 'Готово');
       await tester.tapAndPump(find.text('Готово'));
       await tester.tapAndPump(find.text('Анимация'));
 

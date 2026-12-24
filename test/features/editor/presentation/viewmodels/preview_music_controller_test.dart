@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:memora/core/errors/app_failure.dart';
 import 'package:memora/features/connection/presentation/viewmodels/connection_view_model.dart';
 import 'package:memora/features/editor/domain/entities/music_track.dart';
 import 'package:memora/features/editor/presentation/viewmodels/editor_view_model.dart';
 import 'package:memora/features/editor/presentation/viewmodels/music_view_model.dart';
+import 'package:memora/features/editor/presentation/viewmodels/notice_view_model.dart';
 import 'package:memora/features/editor/presentation/viewmodels/playback_view_model.dart';
 import 'package:memora/features/editor/presentation/viewmodels/preview_music_controller.dart';
 
@@ -83,6 +85,10 @@ void main() {
 
       // Assert
       expect(container.read(musicViewModelProvider).track, MusicTrack.silent);
+      expect(
+        container.read(noticeViewModelProvider),
+        isA<AudioUnreadableFailure>(),
+      );
     });
 
     test(
@@ -98,6 +104,7 @@ void main() {
         await container.pump();
         await container.pump();
         final kept = container.read(musicViewModelProvider).track;
+        final notice = container.read(noticeViewModelProvider);
 
         // Act
         fakes.playback.unplayable.clear();
@@ -107,6 +114,7 @@ void main() {
 
         // Assert
         expect(kept, FakeOnlineMusicRepository.calm);
+        expect(notice, isNull);
         expect(fakes.playback.playing, FakeOnlineMusicRepository.calm);
       },
     );

@@ -51,7 +51,7 @@ void main() {
       expect(slideshow.shotOf(3), const Shot(2, 3));
     });
 
-    test('should have no common animation when the photos differ', () {
+    test('should keep every animation when the photos differ', () {
       // Act
       final slideshow = slideshowOf([
         PhotoAnimation.zoom,
@@ -60,7 +60,10 @@ void main() {
       ]);
 
       // Assert
-      expect(slideshow.commonAnimation, isNull);
+      expect(
+        [for (var i = 0; i < slideshow.length; i++) slideshow.animationOf(i)],
+        [PhotoAnimation.zoom, PhotoAnimation.zoom, PhotoAnimation.flip],
+      );
     });
   });
 }

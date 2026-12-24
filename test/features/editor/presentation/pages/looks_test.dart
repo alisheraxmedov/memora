@@ -115,14 +115,7 @@ void main() {
       testWidgets('should fit $button when the phone is small and the text '
           'large', (tester) async {
         // Arrange
-        fakes.settings.language = null;
-        tester.platformDispatcher
-          ..localesTestValue = const [Locale('ru')]
-          ..textScaleFactorTestValue = 2;
-        addTearDown(tester.platformDispatcher.clearAllTestValues);
-        await tester.pumpEditor(fakes);
-        tester.view.physicalSize = const Size(320, 568);
-        await tester.pickPhotos(fakes, 3, button: 'Выбрать фото');
+        await tester.pumpSmallRussianEditor(fakes);
 
         // Act
         await tester.tapAndPump(find.text(button));

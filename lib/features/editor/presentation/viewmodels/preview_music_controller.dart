@@ -58,9 +58,14 @@ class PreviewMusicController extends Notifier<void> {
       case Ok(:final value):
         viewModel.onOpened(track, value);
       case Error(:final error):
-        // Without internet the choice stays, and is heard when it is back.
-        if (error is NoInternetFailure && !await _isOnline()) return;
-        if (ref.mounted) viewModel.onUnplayable(track, error);
+        var failure = error;
+        if (error is NoInternetFailure) {
+          // Without internet the choice stays, and is heard when it is back.
+          if (!await _isOnline()) return;
+          // With it, the song itself is what cannot be played.
+          failure = const AudioUnreadableFailure();
+        }
+        if (ref.mounted) viewModel.onUnplayable(track, failure);
     }
   }
 }

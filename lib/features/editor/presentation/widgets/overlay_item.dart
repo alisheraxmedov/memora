@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/overlay_layout.dart';
 import '../../domain/entities/photo_overlay.dart';
-import 'overlay_text.dart';
+import '../../drawing/overlay_text.dart';
 
 /// One text or icon with its centre at the top left corner of its place.
 class OverlayItem extends StatelessWidget {

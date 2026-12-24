@@ -3,6 +3,25 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_tokens.dart';
 import 'pill_button.dart';
 
+/// Shows a [ConfirmDialog]. True only when the person chose to go on.
+Future<bool> askToConfirm(
+  BuildContext context, {
+  required String title,
+  required String text,
+  required String confirmLabel,
+  required String cancelLabel,
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => ConfirmDialog(
+        title: title,
+        text: text,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+      ),
+    ) ??
+    false;
+
 /// Asks before something is lost. Closes with true to go on.
 class ConfirmDialog extends StatelessWidget {
   const ConfirmDialog({
@@ -23,9 +42,7 @@ class ConfirmDialog extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Dialog(
-      backgroundColor: colors.surfaceContainerHigh,
       insetPadding: const EdgeInsets.symmetric(horizontal: 34),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 26, 16, 16),
         child: Column(

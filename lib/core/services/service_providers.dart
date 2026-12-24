@@ -4,7 +4,7 @@ import 'share_service.dart';
 import 'video_store.dart';
 import 'web_client.dart';
 
-// Services that more than one feature uses.
+// Services that belong to no single feature.
 
 final shareServiceProvider = Provider((ref) => const ShareService());
 

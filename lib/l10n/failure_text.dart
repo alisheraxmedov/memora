@@ -14,3 +14,7 @@ extension FailureText on AppFailure {
     CanceledFailure() => '',
   };
 }
+
+/// What to tell the person when [error] was thrown.
+String errorText(Object error, AppLocalizations l10n) =>
+    (error is AppFailure ? error : const UnexpectedFailure()).text(l10n);

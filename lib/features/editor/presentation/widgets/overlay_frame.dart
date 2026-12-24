@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/photo_overlay.dart';
-import 'overlay_text.dart';
+import '../../drawing/overlay_text.dart';
 
 /// Where a text or an icon is on the screen: the turned box around it, whose
 /// corners hold the handles.

@@ -7,9 +7,19 @@ import '../../domain/entities/music_track.dart';
 
 /// Plays one looping track with just_audio.
 interface class AudioPlayerService {
-  AudioPlayerService(this._player);
+  AudioPlayerService(this._player) {
+    // After an interruption just_audio plays again by itself, even when
+    // pause() came in between: it does nothing while nothing is heard.
+    _playing = _player.playingStream.listen((playing) {
+      if (playing && !_isWanted) unawaited(_player.pause());
+    });
+  }
 
   final AudioPlayer _player;
+  late final StreamSubscription<bool> _playing;
+
+  /// Whether the last call asked for sound.
+  bool _isWanted = false;
 
   MusicTrack? _source;
   Future<void>? _loading;
@@ -34,12 +44,16 @@ interface class AudioPlayerService {
       rethrow;
     }
     // The future of play() ends only when the sound does.
-    if (request == _request) unawaited(_player.play());
+    if (request == _request) {
+      _isWanted = true;
+      unawaited(_player.play());
+    }
     return _source == track ? _player.duration : null;
   }
 
   Future<void> pause() {
     _request++;
+    _isWanted = false;
     return _player.pause();
   }
 
@@ -55,7 +69,10 @@ interface class AudioPlayerService {
   bool get _isIdle =>
       _loading == null || _player.processingState == ProcessingState.idle;
 
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() async {
+    await _playing.cancel();
+    await _player.dispose();
+  }
 
   Future<void> _load(MusicTrack track) async {
     await _player.setLoopMode(LoopMode.one);

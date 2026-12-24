@@ -1,22 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Tiles of one width that scroll sideways.
+import 'selection_ring.dart';
+
+/// Tiles that scroll sideways.
 class TileRow extends StatelessWidget {
-  const TileRow({super.key, required this.tileWidth, required this.children});
+  const TileRow({super.key, this.tileWidth, required this.children});
 
-  /// Room for the ring around the chosen tile.
-  static const double _ringSpace = 4;
-
-  final double tileWidth;
+  /// Null when every tile has its own width.
+  final double? tileWidth;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) => ListView.separated(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: _ringSpace),
+    padding: const EdgeInsets.symmetric(
+      horizontal: 20,
+      vertical: SelectionRing.space,
+    ),
     itemCount: children.length,
     separatorBuilder: (_, _) => const SizedBox(width: 10),
-    itemBuilder: (_, index) =>
-        SizedBox(width: tileWidth, child: children[index]),
+    itemBuilder: (_, index) => tileWidth == null
+        ? children[index]
+        : SizedBox(width: tileWidth, child: children[index]),
   );
 }

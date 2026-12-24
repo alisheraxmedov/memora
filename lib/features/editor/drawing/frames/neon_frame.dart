@@ -22,10 +22,7 @@ class NeonFrame extends FrameArt {
       colors: [Color(0xFFFF3DCB), Color(0xFF9B5CFF), Color(0xFF22E3FF)],
     ).createShader(box);
     canvas.drawPath(
-      Path()
-        ..fillType = PathFillType.evenOdd
-        ..addRect(box.inflate(1))
-        ..addRRect(tube),
+      FrameArt.outside(size, tube),
       Paint()..color = const Color(0xA6080614),
     );
     for (final (width, blur, alpha) in const [

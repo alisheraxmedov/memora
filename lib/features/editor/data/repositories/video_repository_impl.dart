@@ -122,7 +122,12 @@ class VideoRepositoryImpl implements VideoRepository {
   ) async {
     final track = project.track;
     if (track.source == MusicSource.internet) {
-      await _web.download(Uri.parse(track.path), workspace.music(track));
+      await _web.download(
+        Uri.parse(track.path),
+        workspace.music(track),
+        isWanted: () => run == _run,
+      );
+      _checkCurrent(run);
     }
 
     final count = project.slideshow.length;
@@ -157,7 +162,12 @@ class VideoRepositoryImpl implements VideoRepository {
 
   static AppFailure _creationFailure(Exception error) {
     if (error is RenderCanceledException) return const CanceledFailure();
-    if (error is WebException) return const NoInternetFailure();
+    if (error is WebException) {
+      // A host that answered was reached: the song is what is wrong.
+      return error.status == null
+          ? const NoInternetFailure()
+          : const AudioUnreadableFailure();
+    }
     final details = switch (error) {
       RenderEncoderException(:final details) => details,
       PlatformException() => NativeFailureDetails.of(error),

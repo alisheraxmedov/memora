@@ -19,6 +19,19 @@ extension PumpEditor on WidgetTester {
     await pump();
   }
 
+  /// Opens the app in Russian on a 320 × 568 phone with text twice as large,
+  /// and picks three photos.
+  Future<void> pumpSmallRussianEditor(EditorFakes fakes) async {
+    fakes.settings.language = null;
+    platformDispatcher
+      ..localesTestValue = const [Locale('ru')]
+      ..textScaleFactorTestValue = 2;
+    addTearDown(platformDispatcher.clearAllTestValues);
+    await pumpEditor(fakes);
+    view.physicalSize = const Size(320, 568);
+    await pickPhotos(fakes, 3, button: 'Выбрать фото');
+  }
+
   /// Lets a stage change finish. The preview and the light never stop, so
   /// pumpAndSettle would wait forever.
   Future<void> pumpStage() async {

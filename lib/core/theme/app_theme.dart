@@ -42,6 +42,13 @@ final ThemeData appTheme = ThemeData(
       disabledForegroundColor: _colors.outline,
     ),
   ),
+  dialogTheme: DialogThemeData(
+    backgroundColor: _colors.surfaceContainerHigh,
+    barrierColor: _colors.scrim,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(32)),
+    ),
+  ),
   sliderTheme: SliderThemeData(
     trackHeight: 4,
     activeTrackColor: _colors.primary,

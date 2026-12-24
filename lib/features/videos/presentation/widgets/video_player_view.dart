@@ -40,6 +40,7 @@ class _VideoPlayerViewState extends State<VideoPlayerView> {
       await _player.initialize();
       if (!mounted) return;
       await _player.setLooping(true);
+      if (!mounted) return;
       await _player.play();
     } on Exception {
       if (mounted) setState(() => _hasFailed = true);

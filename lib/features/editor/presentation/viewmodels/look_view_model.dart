@@ -4,7 +4,6 @@ import '../../domain/entities/photo_filter.dart';
 import '../../domain/entities/photo_look.dart';
 import 'photo_choices.dart';
 import 'photo_choices_view_model.dart';
-import 'photos_view_model.dart';
 
 final lookViewModelProvider =
     NotifierProvider<LookViewModel, PhotoChoices<PhotoLook>>(LookViewModel.new);
@@ -25,12 +24,5 @@ class LookViewModel extends PhotoChoicesViewModel<PhotoLook> {
   void setBrightness(int brightness) {
     final value = brightness.abs() < _snap ? 0 : brightness;
     change((look) => look.copyWith(brightness: value));
-  }
-
-  @override
-  void showTarget() {
-    if (state.targetId case final target?) {
-      ref.read(photosViewModelProvider.notifier).showStill(target);
-    }
   }
 }

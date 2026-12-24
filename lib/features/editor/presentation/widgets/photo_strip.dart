@@ -10,14 +10,13 @@ import '../viewmodels/slideshow_provider.dart';
 import 'add_photo_button.dart';
 import 'photo_drag_listener.dart';
 import 'photo_thumbnail.dart';
+import 'selection_ring.dart';
 
 /// The photos of the video in order, after a button that adds more. A photo
 /// that is held can be moved to another place.
 class PhotoStrip extends ConsumerWidget {
   const PhotoStrip({super.key});
 
-  /// Room for the ring around the selected photo and for a lifted one.
-  static const double _ringSpace = 4;
   static const double _gap = 8;
 
   /// How much larger a photo is while it is being moved.
@@ -29,16 +28,16 @@ class PhotoStrip extends ConsumerWidget {
     final slides = ref.watch(slideshowProvider).slides;
     final viewModel = ref.read(photosViewModelProvider.notifier);
     return SizedBox(
-      height: PhotoThumbnail.defaultSize + 2 * _ringSpace,
+      height: PhotoThumbnail.defaultSize + 2 * SelectionRing.space,
       child: ReorderableListView.builder(
         scrollDirection: Axis.horizontal,
         buildDefaultDragHandles: false,
         clipBehavior: Clip.none,
         padding: const EdgeInsets.fromLTRB(
           20,
-          _ringSpace,
+          SelectionRing.space,
           20 - _gap,
-          _ringSpace,
+          SelectionRing.space,
         ),
         header: const Padding(
           padding: EdgeInsets.only(right: _gap),

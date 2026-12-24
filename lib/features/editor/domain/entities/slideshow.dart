@@ -38,16 +38,6 @@ class Slideshow {
 
   Shot shotOf(int index) => shots.firstWhere((shot) => shot.last >= index);
 
-  /// The animation of the whole video, or null when it has several.
-  PhotoAnimation? get commonAnimation {
-    if (isEmpty) return null;
-    final first = animationOf(0);
-    for (var i = 1; i < length; i++) {
-      if (animationOf(i) != first) return null;
-    }
-    return first;
-  }
-
   List<Shot> _findShots() {
     final shots = <Shot>[];
     var first = 0;

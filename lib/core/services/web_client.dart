@@ -16,20 +16,39 @@ interface class WebClient {
   Future<String> read(Uri address) =>
       _guard(() async => utf8.decodeStream(await _open(address)));
 
-  /// Saves what is at [address] as the file [path].
-  Future<void> download(Uri address, String path) =>
-      _guard(() async => (await _open(address)).pipe(File(path).openWrite()));
+  /// Saves what is at [address] as the file [path]. Once [isWanted] says no,
+  /// the download ends at the next part of it.
+  Future<void> download(
+    Uri address,
+    String path, {
+    bool Function()? isWanted,
+  }) => _guard(() async {
+    final body = await _open(address);
+    await body
+        .takeWhile((_) => isWanted?.call() ?? true)
+        .pipe(File(path).openWrite());
+  });
 
   void dispose() => _client.close(force: true);
 
   Future<Stream<List<int>>> _open(Uri address) async {
     final request = await _client.getUrl(address);
-    final response = await request.close().timeout(_patience);
-    if (response.statusCode == HttpStatus.notFound) {
-      throw const WebException(isMissing: true);
-    }
+    final response = await request.close().timeout(
+      _patience,
+      onTimeout: () {
+        request.abort();
+        throw TimeoutException('No answer', _patience);
+      },
+    );
     if (response.statusCode != HttpStatus.ok) {
-      throw HttpException('Status ${response.statusCode}');
+      // Frees the connection: nobody reads what comes with such an answer.
+      unawaited(
+        response
+            .listen(null, onError: (Object _) {})
+            .cancel()
+            .catchError((Object _) {}),
+      );
+      throw WebException(status: response.statusCode);
     }
     return response.timeout(_patience);
   }

@@ -38,7 +38,7 @@ class FrameSheet extends ConsumerWidget {
         children: [
           PhotoTargets(choices: choices, onAim: viewModel.aimAt),
           const SizedBox(height: 6),
-          if (slides.isNotEmpty)
+          if (slides.elementAtOrNull(target < 0 ? 0 : target) case final shown?)
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(bottom: bottomInset),
@@ -52,9 +52,9 @@ class FrameSheet extends ConsumerWidget {
                         onTap: () => viewModel.select(frame),
                         child: SlidePicture(
                           slide: Slide(
-                            path: slides[target < 0 ? 0 : target].path,
-                            look: slides[target < 0 ? 0 : target].look,
-                            caption: slides[target < 0 ? 0 : target].caption,
+                            path: shown.path,
+                            look: shown.look,
+                            caption: shown.caption,
                             frame: frame,
                           ),
                           decodeHeight: PhotoImage.tileHeight,

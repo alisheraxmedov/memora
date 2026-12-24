@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/errors/app_failure.dart';
 import '../../../../l10n/failure_text.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/app_page.dart';
@@ -31,10 +30,7 @@ class VideosPage extends ConsumerWidget {
         AsyncValue(value: final state?) => VideoGrid(videos: state.videos),
         AsyncValue(:final error?) => MessageView(
           icon: Icons.error_outline_rounded,
-          title: switch (error) {
-            final AppFailure failure => failure.text(l10n),
-            _ => l10n.failureUnexpected,
-          },
+          title: errorText(error, l10n),
           action: PillButton(
             label: l10n.tryAgain,
             onPressed: () => ref.invalidate(videosViewModelProvider),

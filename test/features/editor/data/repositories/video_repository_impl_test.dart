@@ -44,12 +44,16 @@ class _FakeVideoEncoderService implements VideoEncoderService {
   /// When set, the last step waits for it.
   Completer<void>? gate;
 
+  /// Whether it was asked to make anything.
+  bool isUsed = false;
+
   @override
   Future<void> encodeStills(
     StopMotionRenderData data,
     String path, {
     required void Function(double progress) onProgress,
   }) async {
+    isUsed = true;
     onProgress(1);
     await File(path).writeAsString('stills');
   }
@@ -170,7 +174,7 @@ void main() {
       expect(encoder.music, 'la-la');
     });
 
-    test('should blame the internet when the music cannot be saved', () async {
+    test('should blame the song when the host does not have it', () async {
       // Act
       final result = await repository.create(
         withSong(host.address('/gone.mp3')),
@@ -178,7 +182,68 @@ void main() {
       );
 
       // Assert
+      expect(failureOf(result), isA<AudioUnreadableFailure>());
+      expect(folder.existsSync(), isFalse);
+    });
+
+    test('should blame the internet when the host is not reached', () async {
+      // Arrange
+      final address = host.address('/bayram.mp3');
+      await host.stop();
+
+      // Act
+      final result = await repository.create(
+        withSong(address),
+        onProgress: (_) {},
+      );
+
+      // Assert
       expect(failureOf(result), isA<NoInternetFailure>());
+      expect(folder.existsSync(), isFalse);
+    });
+
+    test('should stop saving the music when it is cancelled', () async {
+      // Arrange
+      final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(server.close);
+      final connection = Completer<Socket>();
+      final closed = Completer<void>();
+      void close([Object? _]) {
+        if (!closed.isCompleted) closed.complete();
+      }
+
+      server.listen((socket) {
+        socket.done.ignore();
+        addTearDown(socket.destroy);
+        socket.listen(
+          (_) {
+            // The first of two parts.
+            socket.write('HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\nla');
+            connection.complete(socket);
+          },
+          onDone: close,
+          onError: close,
+        );
+      });
+      final creation = repository.create(
+        withSong('http://127.0.0.1:${server.port}/bayram.mp3'),
+        onProgress: (_) {},
+      );
+      final socket = await connection.future;
+      final music = File('${folder.path}/music.mp3');
+      while (!music.existsSync() || music.lengthSync() == 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+
+      // Act
+      await repository.cancel();
+      socket.write('-');
+      await closed.future.timeout(const Duration(seconds: 5));
+      final result = await creation;
+
+      // Assert
+      expect(failureOf(result), isA<CanceledFailure>());
+      expect(encoder.isUsed, isFalse);
       expect(folder.existsSync(), isFalse);
     });
 

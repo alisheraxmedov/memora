@@ -38,9 +38,7 @@ class _TextDialogState extends State<TextDialog> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Dialog(
-      backgroundColor: colors.surfaceContainerHigh,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

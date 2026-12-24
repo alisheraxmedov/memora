@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/errors/app_failure.dart';
 import '../../../../l10n/failure_text.dart';
 import '../../../../l10n/l10n.dart';
 import '../viewmodels/online_music_view_model.dart';
@@ -39,9 +38,7 @@ class OnlineMusic extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
               child: Text(
-                (error is AppFailure ? error : const UnexpectedFailure()).text(
-                  l10n,
-                ),
+                errorText(error, l10n),
                 style: theme.textTheme.bodyMedium,
               ),
             ),

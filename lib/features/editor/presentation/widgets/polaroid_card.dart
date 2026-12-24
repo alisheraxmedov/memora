@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/polaroid_layout.dart';
+import '../../drawing/polaroid_art.dart';
 
 /// One Polaroid card on the table, part of the way through its fall.
 class PolaroidCard extends StatelessWidget {
@@ -24,11 +25,8 @@ class PolaroidCard extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final frame = constraints.biggest;
-        final card = Size(
-          frame.width * (1 - 2 * PolaroidLayout.left),
-          frame.height * (1 - 2 * PolaroidLayout.top),
-        );
-        final border = card.width * PolaroidLayout.border;
+        final card = PolaroidArt.cardSize(frame);
+        final window = PolaroidArt.window(card);
         return Center(
           child: Transform.translate(
             offset: Offset(
@@ -37,26 +35,20 @@ class PolaroidCard extends StatelessWidget {
             ),
             child: Transform.rotate(
               angle: angle,
-              child: Container(
-                width: card.width,
-                height: card.height,
-                padding: EdgeInsets.fromLTRB(
-                  border,
-                  border,
-                  border,
-                  card.width * PolaroidLayout.bottomBorder,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.35),
-                      blurRadius: frame.width * 0.03,
-                      offset: Offset(0, frame.width * 0.008),
+              child: SizedBox.fromSize(
+                size: card,
+                child: CustomPaint(
+                  painter: _PaperPainter(frame),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      window.left,
+                      window.top,
+                      card.width - window.right,
+                      card.height - window.bottom,
                     ),
-                  ],
+                    child: child,
+                  ),
                 ),
-                child: child,
               ),
             ),
           ),
@@ -64,4 +56,16 @@ class PolaroidCard extends StatelessWidget {
       },
     );
   }
+}
+
+class _PaperPainter extends CustomPainter {
+  const _PaperPainter(this.frame);
+
+  final Size frame;
+
+  @override
+  void paint(Canvas canvas, Size size) => PolaroidArt.paint(canvas, frame);
+
+  @override
+  bool shouldRepaint(_PaperPainter oldDelegate) => oldDelegate.frame != frame;
 }

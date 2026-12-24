@@ -43,6 +43,5 @@ Future<void> askForNewIcon(BuildContext context, WidgetRef ref) async {
 Future<String?> _askForText(BuildContext context, String text) =>
     showDialog<String>(
       context: context,
-      barrierColor: Theme.of(context).colorScheme.scrim,
       builder: (_) => TextDialog(text: text),
     );

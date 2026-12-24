@@ -2,22 +2,20 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/painting.dart' show TextAlign, TextPainter, TextSpan;
-
-import '../../../../core/theme/overlay_text_style.dart';
-import '../../domain/entities/overlay_layout.dart';
 import '../../domain/entities/photo_overlay.dart';
 import '../../domain/entities/polaroid_layout.dart';
 import '../../domain/entities/slide.dart';
 import '../../drawing/frames/frame_art.dart';
+import '../../drawing/overlay_text.dart';
 import '../../drawing/pendulum_art.dart';
+import '../../drawing/polaroid_art.dart';
 
 /// Draws the still pictures the encoder turns into a video.
 class FrameComposer {
   const FrameComposer(this.frame);
 
   /// So few pixels that the photo looks out of focus when it is large.
-  static const ui.Size _backdrop = ui.Size(1, 20);
+  static const ui.Size _backdrop = ui.Size(1, FrameArt.backdropHeight * 1.0);
 
   static const double _thumbnailScale = 0.3;
 
@@ -28,10 +26,7 @@ class FrameComposer {
   /// Size of the video in pixels.
   final ui.Size frame;
 
-  ui.Size get cardSize => ui.Size(
-    frame.width * (1 - 2 * PolaroidLayout.left),
-    frame.height * (1 - 2 * PolaroidLayout.top),
-  );
+  ui.Size get cardSize => PolaroidArt.cardSize(frame);
 
   /// Room around a card in its own picture, for the shadow.
   double get cardMargin => (frame.width * 0.06).roundToDouble();
@@ -136,26 +131,8 @@ class FrameComposer {
   );
 
   void _drawCard(ui.Canvas canvas, _Photo photo, Slide slide) {
-    final card = ui.Offset.zero & cardSize;
-    final border = cardSize.width * PolaroidLayout.border;
-    canvas
-      ..drawRect(
-        card.translate(0, frame.width * 0.008),
-        ui.Paint()
-          ..color = const ui.Color(0x59000000)
-          ..maskFilter = ui.MaskFilter.blur(
-            ui.BlurStyle.normal,
-            frame.width * 0.015,
-          ),
-      )
-      ..drawRect(card, ui.Paint()..color = const ui.Color(0xFFFFFFFF));
-    final window = ui.Rect.fromLTRB(
-      border,
-      border,
-      cardSize.width - border,
-      cardSize.height - cardSize.width * PolaroidLayout.bottomBorder,
-    );
-    _drawSlide(canvas, photo, slide, window);
+    PolaroidArt.paint(canvas, frame);
+    _drawSlide(canvas, photo, slide, PolaroidArt.window(cardSize));
   }
 
   /// The photo with its colours, its frame and its texts and icons.
@@ -209,19 +186,7 @@ class FrameComposer {
       ..save()
       ..clipRect(target);
     for (final overlay in overlays) {
-      final painter = TextPainter(
-        text: TextSpan(
-          text: overlay.content,
-          style: overlayTextStyle(
-            size: target.width * overlay.sizeRatio,
-            color: ui.Color(overlay.color),
-            family: overlay.family,
-            weight: overlay.weight,
-          ),
-        ),
-        textAlign: TextAlign.center,
-        textDirection: ui.TextDirection.ltr,
-      )..layout(maxWidth: target.width * OverlayLayout.maxWidth);
+      final painter = overlay.painter(target.width);
       canvas
         ..save()
         ..translate(

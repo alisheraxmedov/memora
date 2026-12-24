@@ -34,7 +34,7 @@ class FramedPhoto extends StatelessWidget {
             if (art.hasBackdrop)
               PhotoImage(
                 path: slide.path,
-                decodeHeight: PhotoImage.backdropHeight,
+                decodeHeight: FrameArt.backdropHeight,
                 look: slide.look,
               ),
             Positioned.fromRect(

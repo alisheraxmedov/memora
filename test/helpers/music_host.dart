@@ -15,6 +15,9 @@ class MusicHost {
   /// What is at each path. Anything else is not found.
   final Map<String, String> files = {};
 
+  /// Paths answered with a status instead of a file.
+  final Map<String, int> statuses = {};
+
   String address(String path) => 'http://127.0.0.1:${_server.port}$path';
 
   Future<void> stop() => _server.close(force: true);
@@ -22,7 +25,8 @@ class MusicHost {
   Future<void> _answer(HttpRequest request) async {
     final file = files[request.uri.path];
     if (file == null) {
-      request.response.statusCode = HttpStatus.notFound;
+      request.response.statusCode =
+          statuses[request.uri.path] ?? HttpStatus.notFound;
     } else {
       request.response.write(file);
     }

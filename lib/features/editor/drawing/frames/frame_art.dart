@@ -34,6 +34,9 @@ abstract class FrameArt {
   /// Whether the photo is also behind the frame, large and out of focus.
   bool get hasBackdrop => false;
 
+  /// The backdrop is decoded so small that it is out of focus when large.
+  static const int backdropHeight = 20;
+
   /// Where the photo is seen.
   RRect window(Size size);
 
@@ -51,15 +54,16 @@ abstract class FrameArt {
         Radius.circular(radius),
       );
 
+  /// Everything in a box of [size] but the [hole].
+  static Path outside(Size size, RRect hole) => Path()
+    ..fillType = PathFillType.evenOdd
+    // A little larger, so that no line of the photo is left at the edge.
+    ..addRect((Offset.zero & size).inflate(1))
+    ..addRRect(hole);
+
   /// Fills everything around the [window].
-  void paintBody(Canvas canvas, Size size, Paint paint) => canvas.drawPath(
-    Path()
-      ..fillType = PathFillType.evenOdd
-      // A little larger, so that no line of the photo is left at the edge.
-      ..addRect((Offset.zero & size).inflate(1))
-      ..addRRect(window(size)),
-    paint,
-  );
+  void paintBody(Canvas canvas, Size size, Paint paint) =>
+      canvas.drawPath(outside(size, window(size)), paint);
 
   /// A soft dark line where the photo goes under the frame.
   void paintInnerShadow(Canvas canvas, Size size) {

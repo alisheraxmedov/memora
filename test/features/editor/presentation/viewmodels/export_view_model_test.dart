@@ -52,7 +52,11 @@ void main() {
         [for (final slide in project.slideshow.slides) slide.path],
         ['p0', 'p1'],
       );
-      expect(project.slideshow.commonAnimation, PhotoAnimation.push);
+      final slideshow = project.slideshow;
+      expect(
+        {for (var i = 0; i < slideshow.length; i++) slideshow.animationOf(i)},
+        {PhotoAnimation.push},
+      );
       expect(project.track, FakeOnlineMusicRepository.calm);
     });
 

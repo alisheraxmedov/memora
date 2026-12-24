@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_motion.dart';
+import '../../../../l10n/l10n.dart';
+import '../../../../shared/widgets/confirm_dialog.dart';
 import '../viewmodels/editor_stage.dart';
 import '../viewmodels/editor_view_model.dart';
 import '../viewmodels/export_view_model.dart';
@@ -18,7 +20,6 @@ import '../widgets/editor_glow.dart';
 import '../widgets/editor_layout.dart';
 import '../widgets/editor_top_bar.dart';
 import '../widgets/export_ring.dart';
-import '../widgets/leave_dialog.dart';
 import '../widgets/notice_banner.dart';
 import '../widgets/preview_player.dart';
 
@@ -88,13 +89,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     var isLeaving = true;
     if (hasPhotos) {
       _playback.hold(PlaybackHold.dialog);
-      isLeaving =
-          await showDialog<bool>(
-            context: context,
-            barrierColor: Theme.of(context).colorScheme.scrim,
-            builder: (_) => const LeaveDialog(),
-          ) ??
-          false;
+      isLeaving = await askToConfirm(
+        context,
+        title: context.l10n.leaveTitle,
+        text: context.l10n.leaveText,
+        confirmLabel: context.l10n.leave,
+        cancelLabel: context.l10n.stay,
+      );
       if (!mounted) return;
       _playback.release(PlaybackHold.dialog);
     }

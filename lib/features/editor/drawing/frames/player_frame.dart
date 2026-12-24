@@ -43,12 +43,7 @@ class PlayerFrame extends FrameArt {
     final cover = window(size);
     canvas
       ..save()
-      ..clipPath(
-        Path()
-          ..fillType = PathFillType.evenOdd
-          ..addRect((Offset.zero & size).inflate(1))
-          ..addRRect(cover),
-      )
+      ..clipPath(FrameArt.outside(size, cover))
       ..drawRect(
         (Offset.zero & size).inflate(1),
         Paint()

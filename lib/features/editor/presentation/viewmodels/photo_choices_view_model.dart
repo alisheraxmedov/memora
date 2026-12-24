@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show protected;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'photo_choices.dart';
+import 'photos_view_model.dart';
 
 /// Changes one kind of thing on all photos, or on the one that is aimed at.
 abstract class PhotoChoicesViewModel<T> extends Notifier<PhotoChoices<T>> {
@@ -20,7 +21,11 @@ abstract class PhotoChoicesViewModel<T> extends Notifier<PhotoChoices<T>> {
     showTarget();
   }
 
-  /// Moves the preview to where the change is seen.
+  /// Moves the preview to where the change is seen: here, the photo aimed at.
   @protected
-  void showTarget();
+  void showTarget() {
+    if (state.targetId case final target?) {
+      ref.read(photosViewModelProvider.notifier).showStill(target);
+    }
+  }
 }

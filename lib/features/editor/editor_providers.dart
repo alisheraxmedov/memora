@@ -29,8 +29,22 @@ import 'domain/repositories/video_repository.dart';
 // The one place where the repositories get their implementations. View models
 // know the interfaces only, and tests override these providers.
 
+final photoPickerServiceProvider = Provider(
+  (ref) => PhotoPickerService(ImagePicker()),
+);
+
+final audioPlayerServiceProvider = Provider((ref) {
+  final player = AudioPlayerService(AudioPlayer());
+  ref.onDispose(player.dispose);
+  return player;
+});
+
+final videoEncoderServiceProvider = Provider(
+  (ref) => VideoEncoderService(ProVideoEditor.instance),
+);
+
 final photoRepositoryProvider = Provider<PhotoRepository>(
-  (ref) => PhotoRepositoryImpl(PhotoPickerService(ImagePicker())),
+  (ref) => PhotoRepositoryImpl(ref.watch(photoPickerServiceProvider)),
 );
 
 final musicRepositoryProvider = Provider<MusicRepository>(
@@ -43,20 +57,16 @@ final onlineMusicRepositoryProvider = Provider<OnlineMusicRepository>(
   ),
 );
 
-final musicPlaybackRepositoryProvider = Provider<MusicPlaybackRepository>((
-  ref,
-) {
-  final player = AudioPlayerService(AudioPlayer());
-  ref.onDispose(player.dispose);
-  return MusicPlaybackRepositoryImpl(player);
-});
+final musicPlaybackRepositoryProvider = Provider<MusicPlaybackRepository>(
+  (ref) => MusicPlaybackRepositoryImpl(ref.watch(audioPlayerServiceProvider)),
+);
 
 final videoRepositoryProvider = Provider<VideoRepository>((ref) {
   const composer = FrameComposer(Size(1080, 1920));
   return VideoRepositoryImpl(
     composer: composer,
     pictures: const PictureService(composer),
-    encoder: VideoEncoderService(ProVideoEditor.instance),
+    encoder: ref.watch(videoEncoderServiceProvider),
     gallery: const GalleryService(),
     share: ref.watch(shareServiceProvider),
     store: ref.watch(videoStoreProvider),

@@ -28,17 +28,14 @@ class VideoPage extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final isSure = await showDialog<bool>(
-      context: context,
-      barrierColor: Theme.of(context).colorScheme.scrim,
-      builder: (_) => ConfirmDialog(
-        title: l10n.deleteVideoTitle,
-        text: l10n.deleteVideoText,
-        confirmLabel: l10n.delete,
-        cancelLabel: l10n.keep,
-      ),
+    final isSure = await askToConfirm(
+      context,
+      title: l10n.deleteVideoTitle,
+      text: l10n.deleteVideoText,
+      confirmLabel: l10n.delete,
+      cancelLabel: l10n.keep,
     );
-    if (isSure != true || !context.mounted) return;
+    if (!isSure || !context.mounted) return;
     final failure = await ref
         .read(videosViewModelProvider.notifier)
         .delete(video);

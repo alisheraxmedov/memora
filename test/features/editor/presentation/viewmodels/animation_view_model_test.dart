@@ -74,9 +74,10 @@ void main() {
         ..select(PhotoAnimation.push);
 
       // Assert
+      final slideshow = container.read(slideshowProvider);
       expect(
-        container.read(slideshowProvider).commonAnimation,
-        PhotoAnimation.push,
+        {for (var i = 0; i < slideshow.length; i++) slideshow.animationOf(i)},
+        {PhotoAnimation.push},
       );
     });
 

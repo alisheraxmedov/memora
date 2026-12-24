@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/services/temporary_files.dart';
 import '../features/profile/profile_providers.dart';
 import 'memora_app.dart';
 
@@ -26,6 +29,7 @@ Future<void> bootstrap() async {
       child: const MemoraApp(),
     ),
   );
+  unawaited(deleteOldTemporaryFiles());
 }
 
 const Map<String, String> _fontLicenseAssets = {

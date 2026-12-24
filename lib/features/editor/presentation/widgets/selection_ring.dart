@@ -10,6 +10,9 @@ class SelectionRing extends StatelessWidget {
     required this.child,
   });
 
+  /// How far the ring reaches out of the box: rows of them leave this room.
+  static const double space = 4;
+
   final bool isSelected;
   final double radius;
 
@@ -25,7 +28,7 @@ class SelectionRing extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         boxShadow: [
           if (isSelected) ...[
-            BoxShadow(color: colors.primary, spreadRadius: 4),
+            BoxShadow(color: colors.primary, spreadRadius: space),
             BoxShadow(color: background, spreadRadius: 2),
           ],
         ],
