@@ -1,0 +1,97 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Secrets and signing files: never commit
+key.properties
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+!.env.example
+dart_defines*.json
+!dart_defines.example.json
+*service-account*.json
+
+# Release build outputs
+*.apk
+*.aab
+*.ipa
+*.dSYM.zip
+
+# Owner's local folder
+/alisher/
+
+# Gradle build output
+/android/build/
+
+# More secrets and credentials
+*.key
+*.pfx
+*-firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+secrets/
+.dev.vars
+
+# Cloudflare and Node tooling
+.wrangler/
+node_modules/
+
+# Claude Code skills and agents: local only
+/.claude/
+
+# Address of the online music: copy music_host.dart.example to music_host.dart
+/lib/core/constants/music_host.dart

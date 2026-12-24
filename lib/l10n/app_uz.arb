@@ -1,0 +1,193 @@
+{
+  "@@locale": "uz",
+  "homeTitle": "Rasmlaringizdan musiqali video yasang",
+  "homeText": "Rasmlarni tanlang, musiqa va animatsiya qoʻshing.",
+  "pickPhotos": "Rasmlarni tanlash",
+  "newVideo": "Yangi video",
+  "videoReady": "Video tayyor",
+  "back": "Orqaga",
+  "done": "Tayyor",
+  "cancel": "Bekor qilish",
+  "share": "Ulashish",
+  "delete": "Oʻchirish",
+  "play": "Koʻrish",
+  "pause": "Toʻxtatish",
+  "photosSummary": "{count} / {max} rasm · {seconds} soniya",
+  "@photosSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "reorderHint": "Tartibi uchun bosib turib suring",
+  "photoNumber": "{count}-rasm",
+  "@photoNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addPhoto": "Rasm qoʻshish",
+  "removePhoto": "Rasmni olib tashlash",
+  "makeVideo": "Videoni tayyorlash",
+  "needMorePhotos": "Kamida {count} ta rasm tanlang",
+  "@needMorePhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "music": "Musiqa",
+  "musicFromPhone": "Telefondan musiqa yuklash",
+  "trackFromPhone": "Telefoningizdan",
+  "musicOnline": "Internetdan",
+  "noMusic": "Musiqasiz",
+  "noMusicHint": "Ovozsiz video",
+  "animation": "Animatsiya",
+  "animationAll": "Hammasi",
+  "animationForAll": "Barcha rasmlar uchun",
+  "animationBetween": "{from}-rasmdan {to}-rasmga oʻtish",
+  "@animationBetween": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "animationDissolve": "Silliq",
+  "animationZoom": "Yaqinlashish",
+  "animationPush": "Surilish",
+  "animationFlip": "Varaqlash",
+  "animationCircle": "Doira",
+  "animationPolaroid": "Polaroid",
+  "filter": "Filter",
+  "frame": "Ramka",
+  "brightness": "Yorugʻlik",
+  "filterOriginal": "Asl",
+  "filterBright": "Yorqin",
+  "filterDark": "Qorongʻi",
+  "filterWarm": "Iliq",
+  "filterCool": "Sovuq",
+  "filterVivid": "Toʻyingan",
+  "filterSoft": "Mayin",
+  "filterRetro": "Retro",
+  "filterMono": "Oq-qora",
+  "filterNoir": "Nuar",
+  "filterSepia": "Sepiya",
+  "frameNone": "Ramkasiz",
+  "framePlayer": "Pleyer",
+  "frameHearts": "Yurakchalar",
+  "frameWood": "Yogʻoch",
+  "frameGold": "Oltin",
+  "frameWhite": "Oq",
+  "frameFlowers": "Gulli",
+  "frameConfetti": "Konfetti",
+  "frameFilm": "Kinolenta",
+  "frameNeon": "Neon",
+  "musicRepeats": "{length} · video oxirigacha takrorlanadi",
+  "@musicRepeats": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "animationCalm": "Sokin",
+  "animationLively": "Jonli",
+  "animationBlur": "Xiralash",
+  "animationLight": "Nur",
+  "animationHeart": "Yurak",
+  "animationStar": "Yulduz",
+  "animationPendulum": "Soat bongi",
+  "animationCube": "Kub",
+  "animationClock": "Soat mili",
+  "animationSpin": "Aylanish",
+  "animationWhip": "Tezkor",
+  "animationGlitch": "Glitch",
+  "text": "Matn",
+  "icon": "Belgi",
+  "textAndIcon": "Matn va belgi",
+  "addText": "Matn qoʻshish",
+  "addIcon": "Belgi qoʻshish",
+  "resizeAndTurn": "Kattalashtirish va burish",
+  "editText": "Matnni oʻzgartirish",
+  "textFieldHint": "Matn yozing",
+  "textColor": "{count}-rang",
+  "@textColor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fontPlain": "Oddiy",
+  "fontClassic": "Klassik",
+  "fontFestive": "Bayram",
+  "fontHandwriting": "Qoʻlyozma",
+  "chooseIcon": "Belgi tanlang",
+  "leaveTitle": "Haqiqatan ham chiqmoqchimisiz?",
+  "leaveText": "Saqlanmagan rasm va videolaringiz bor.",
+  "leave": "Chiqish",
+  "stay": "Qolish",
+  "exportTitle": "Video tayyorlanmoqda",
+  "exportText": "Tugaguncha ilovani yopmang.",
+  "exportProgress": "Tayyorlanish jarayoni",
+  "failedTitle": "Video saqlanmadi",
+  "tryAgain": "Qayta urinish",
+  "backToEdit": "Tahrirlashga qaytish",
+  "savedToGallery": "Galereyaga saqlandi",
+  "myVideos": "Videolarim",
+  "videosEmptyTitle": "Hali video yoʻq",
+  "videosEmptyText": "Ilovada tayyorlagan videolaringiz shu yerda turadi.",
+  "videosSummary": "{count} ta video · {size} MB",
+  "@videosSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteVideoTitle": "Videoni oʻchirasizmi?",
+  "deleteVideoText": "U ilovadan butunlay oʻchadi. Galereyadagi nusxasi qoladi.",
+  "keep": "Qoldirish",
+  "videoUnplayable": "Bu videoni ochib boʻlmadi.",
+  "profile": "Profil",
+  "language": "Til",
+  "languageSystem": "Telefon tili",
+  "privacyTitle": "Rasmlaringiz faqat sizda",
+  "privacyText": "Rasm va videolar telefoningizda qoladi, hech qayerga yuklanmaydi.",
+  "licenses": "Litsenziyalar",
+  "failureStorage": "Telefon xotirasida joy yetmadi. Joy boʻshatib, qayta urinib koʻring.",
+  "failureGallery": "Galereyaga saqlashga ruxsat berilmadi. Sozlamalardan ruxsat berib, qayta urinib koʻring.",
+  "failurePhotos": "Rasmlarni ochib boʻlmadi. Qayta urinib koʻring.",
+  "failureTooManyPhotos": "Bitta videoga {count} tagacha rasm qoʻshish mumkin.",
+  "@failureTooManyPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureAudio": "Bu faylni ochib boʻlmadi. Boshqa musiqa tanlang.",
+  "failureInternet": "Internetga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring.",
+  "internetGone": "Internet uzildi",
+  "internetGoneText": "Video yasashda davom eting. Aloqa tiklansa, musiqa oʻzi yuklanadi.",
+  "internetBack": "Internet qaytdi",
+  "internetBackText": "Hammasi odatdagidek ishlayapti.",
+  "failureUnexpected": "Kutilmagan xato yuz berdi. Qayta urinib koʻring."
+}

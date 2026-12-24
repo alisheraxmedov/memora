@@ -1,0 +1,7 @@
+/// The public address of the R2 bucket with the online music, such as
+/// `https://pub-….r2.dev` or an own domain. While it is empty, the app offers
+/// music from the phone only.
+///
+/// Only this address belongs here, never a key of the bucket: whoever has the
+/// app can read what is inside it.
+const String musicHost = '';
