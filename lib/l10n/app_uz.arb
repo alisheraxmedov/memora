@@ -96,6 +96,7 @@
   "frameConfetti": "Konfetti",
   "frameFilm": "Kinolenta",
   "frameNeon": "Neon",
+  "movePhotoHint": "Rasmni barmoq bilan surib joylang",
   "musicRepeats": "{length} · video oxirigacha takrorlanadi",
   "@musicRepeats": {
     "placeholders": {

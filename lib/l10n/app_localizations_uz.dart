@@ -195,6 +195,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get frameNeon => 'Neon';
 
   @override
+  String get movePhotoHint => 'Rasmni barmoq bilan surib joylang';
+
+  @override
   String musicRepeats(String length) {
     return '$length · video oxirigacha takrorlanadi';
   }

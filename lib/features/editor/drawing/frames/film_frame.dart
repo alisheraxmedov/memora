@@ -11,6 +11,9 @@ class FilmFrame extends FrameArt {
   static const double _step = 0.098;
 
   @override
+  bool get hasBackdrop => true;
+
+  @override
   RRect window(Size size) {
     final unit = FrameArt.unit(size);
     return RRect.fromLTRBR(
@@ -25,14 +28,13 @@ class FilmFrame extends FrameArt {
   @override
   void paint(Canvas canvas, Size size) {
     final unit = FrameArt.unit(size);
-    paintBody(canvas, size, Paint()..color = const Color(0xFF141210));
     final count = (size.height / (unit * _step)).round();
     final step = size.height / count;
     final hole = Size(unit * 0.056, step * 0.52);
-    final paint = Paint()..color = const Color(0xFFEDE6D8);
+    final holes = Path();
     for (var i = 0; i < count; i++) {
       for (final x in [unit * _side / 2, size.width - unit * _side / 2]) {
-        canvas.drawRRect(
+        holes.addRRect(
           RRect.fromRectAndRadius(
             Rect.fromCenter(
               center: Offset(x, step * (i + 0.5)),
@@ -41,9 +43,19 @@ class FilmFrame extends FrameArt {
             ),
             Radius.circular(unit * 0.012),
           ),
-          paint,
         );
       }
     }
+    // What is behind the film is seen through its holes.
+    canvas
+      ..drawPath(
+        Path.combine(
+          PathOperation.difference,
+          FrameArt.outside(size, window(size)),
+          holes,
+        ),
+        Paint()..color = const Color(0xFF141210),
+      )
+      ..drawPath(holes, Paint()..color = const Color(0x8CEDE6D8));
   }
 }

@@ -34,6 +34,7 @@ class FrameSheet extends ConsumerWidget {
     final target = photos.indexWhere((photo) => photo.id == choices.targetId);
     return SheetFrame(
       title: context.l10n.frame,
+      hint: context.l10n.movePhotoHint,
       child: Column(
         children: [
           PhotoTargets(choices: choices, onAim: viewModel.aimAt),
@@ -53,6 +54,7 @@ class FrameSheet extends ConsumerWidget {
                         child: SlidePicture(
                           slide: Slide(
                             path: shown.path,
+                            position: shown.position,
                             look: shown.look,
                             caption: shown.caption,
                             frame: frame,

@@ -9,8 +9,8 @@ import 'frame_art.dart';
 class HeartFrame extends FrameArt {
   const HeartFrame();
 
-  static const double _margin = 0.08;
-  static const double _gap = 0.098;
+  static const double _margin = 0.115;
+  static const double _gap = 0.085;
   static const List<Color> _colors = [
     Color(0xFFE8335E),
     Color(0xFFFF8FAB),
@@ -18,6 +18,9 @@ class HeartFrame extends FrameArt {
     Color(0xFFC9184A),
     Color(0xFFFF5C8A),
   ];
+
+  @override
+  bool get hasBackdrop => true;
 
   @override
   RRect window(Size size) {
@@ -36,20 +39,20 @@ class HeartFrame extends FrameArt {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFC2D4), Color(0xFFFF9EBB), Color(0xFFFFD6E2)],
+          colors: [Color(0x99FFC2D4), Color(0x99FF9EBB), Color(0x99FFD6E2)],
         ).createShader(box),
     );
     paintInnerShadow(canvas, size);
     final random = math.Random(14);
-    final line = Path()..addRect(box.deflate(unit * _margin * 0.62));
+    final line = Path()..addRect(box.deflate(unit * _margin / 2));
     for (final metric in line.computeMetrics()) {
       final count = (metric.length / (unit * _gap)).round();
       for (var i = 0; i < count; i++) {
         final at = metric
             .getTangentForOffset(metric.length * i / count)!
             .position;
-        final side = unit * (0.055 + random.nextDouble() * 0.06);
-        final spread = unit * 0.03;
+        final side = unit * (0.05 + random.nextDouble() * 0.03);
+        final spread = unit * 0.016;
         _paintHeart(
           canvas,
           at.translate(

@@ -4,11 +4,14 @@ import 'package:flutter/painting.dart';
 
 import 'frame_art.dart';
 
-/// Coloured paper all around the photo, for a birthday or another feast.
+/// Coloured paper all around the photo and never on it, for a birthday or another feast.
 class ConfettiFrame extends FrameArt {
   const ConfettiFrame();
 
-  static const double _margin = 0.075;
+  static const double _margin = 0.1;
+
+  /// How far from the edge the middle of a piece may be.
+  static const double _depth = 0.055;
 
   /// How many pieces there are for each unit of the frame's edge.
   static const int _density = 26;
@@ -22,6 +25,9 @@ class ConfettiFrame extends FrameArt {
   ];
 
   @override
+  bool get hasBackdrop => true;
+
+  @override
   RRect window(Size size) {
     final unit = FrameArt.unit(size);
     return FrameArt.inset(size, unit * _margin, unit * 0.045);
@@ -30,7 +36,7 @@ class ConfettiFrame extends FrameArt {
   @override
   void paint(Canvas canvas, Size size) {
     final unit = FrameArt.unit(size);
-    paintBody(canvas, size, Paint()..color = const Color(0xFFFFFCF5));
+    paintBody(canvas, size, Paint()..color = const Color(0xA6FFFCF5));
     paintInnerShadow(canvas, size);
     final random = math.Random(7);
     final edge = Path()..addRect(Offset.zero & size);
@@ -38,12 +44,11 @@ class ConfettiFrame extends FrameArt {
       final count = (metric.length / unit * _density).round();
       for (var i = 0; i < count; i++) {
         final tangent = metric.getTangentForOffset(metric.length * i / count)!;
-        // Most pieces are near the edge and a few fall into the photo.
-        final depth = math.pow(random.nextDouble(), 1.6) * _margin * 1.7;
+        final depth = random.nextDouble() * _depth;
         final inside = Offset(-tangent.vector.dy, tangent.vector.dx);
         _paintPiece(
           canvas,
-          tangent.position + inside * unit * depth.toDouble(),
+          tangent.position + inside * unit * depth,
           unit * (0.014 + random.nextDouble() * 0.014),
           random.nextDouble() * math.pi,
           _colors[random.nextInt(_colors.length)],

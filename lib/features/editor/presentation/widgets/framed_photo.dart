@@ -22,6 +22,7 @@ class FramedPhoto extends StatelessWidget {
       path: slide.path,
       decodeHeight: decodeHeight,
       look: slide.look,
+      position: slide.position,
     );
     final art = FrameArt.of(slide.frame, slide.caption);
     if (art == null) return photo;

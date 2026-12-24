@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/entities/slide.dart';
 import '../../domain/entities/slideshow_timeline.dart';
+import '../../drawing/frames/frame_art.dart';
 import '../viewmodels/editor_view_model.dart';
 import '../viewmodels/photos_state.dart';
 import '../viewmodels/photos_view_model.dart';
@@ -103,14 +104,20 @@ class _PreviewPlayerState extends ConsumerState<PreviewPlayer>
 
   /// Decodes the next photo while this one is shown, so that it is ready.
   void _loadNext(List<Slide> slides, int index) {
-    final next = slides[(index + 1) % slides.length].path;
-    unawaited(
-      precacheImage(
-        PhotoImage.provider(next, PhotoImage.previewHeight),
-        context,
-        onError: (_, _) {}, // PhotoImage shows that it cannot be read.
-      ),
-    );
+    final next = slides[(index + 1) % slides.length];
+    final art = FrameArt.of(next.frame, next.caption);
+    for (final height in [
+      PhotoImage.previewHeight,
+      if (art?.hasBackdrop ?? false) FrameArt.backdropHeight,
+    ]) {
+      unawaited(
+        precacheImage(
+          PhotoImage.provider(next.path, height),
+          context,
+          onError: (_, _) {}, // PhotoImage shows that it cannot be read.
+        ),
+      );
+    }
   }
 
   @override

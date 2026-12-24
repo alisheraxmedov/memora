@@ -22,6 +22,7 @@ Flutter app that:
 - Things drawn by both the preview and the export (frames, pendulum, reveal shapes) live in `lib/features/editor/drawing/`. Draw them there, never twice.
 - Animations: most are `ClipTransitionType`s of the encoder. The pendulum, heart and star are one masked image layer each (`RenderPlan`), so that memory does not grow with the number of photos.
 - What is chosen per photo (animation, filter and brightness, frame) is a `PhotoChoicesViewModel`: for all photos, or for the one aimed at.
+- A frame never covers the photo: everything of a `FrameArt` stays outside its `window`. What is behind a frame is the same photo out of focus (`hasBackdrop`), never black. Which part of a photo is seen is its `PhotoPosition`, set by dragging it while the frames are open.
 - A video has at most `VideoProject.maxPhotos` photos. Music that is shorter than the video repeats and fades out at the end.
 - Languages: Uzbek, Russian, English, with `flutter gen-l10n`. Texts live in `lib/l10n/app_*.arb`; never write one in a widget, and add it to all three files. View models give out types, not texts.
 - Finished videos are kept by `VideoStore` in the app's own folder; the files are the list, there is no database.

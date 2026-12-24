@@ -454,6 +454,12 @@ abstract class AppLocalizations {
   /// **'Neon'**
   String get frameNeon;
 
+  /// No description provided for @movePhotoHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmni barmoq bilan surib joylang'**
+  String get movePhotoHint;
+
   /// No description provided for @musicRepeats.
   ///
   /// In uz, this message translates to:

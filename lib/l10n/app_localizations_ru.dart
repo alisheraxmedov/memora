@@ -195,6 +195,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get frameNeon => 'Неон';
 
   @override
+  String get movePhotoHint => 'Сдвиньте фото пальцем';
+
+  @override
   String musicRepeats(String length) {
     return '$length · повторится до конца видео';
   }

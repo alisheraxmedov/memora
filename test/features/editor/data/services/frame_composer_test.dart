@@ -7,8 +7,11 @@ import 'package:memora/features/editor/domain/entities/photo_filter.dart';
 import 'package:memora/features/editor/domain/entities/photo_frame.dart';
 import 'package:memora/features/editor/domain/entities/photo_look.dart';
 import 'package:memora/features/editor/domain/entities/photo_overlay.dart';
+import 'package:memora/features/editor/domain/entities/photo_position.dart';
+import 'package:memora/features/editor/domain/entities/player_caption.dart';
 import 'package:memora/features/editor/domain/entities/polaroid_layout.dart';
 import 'package:memora/features/editor/domain/entities/slide.dart';
+import 'package:memora/features/editor/drawing/frames/frame_art.dart';
 
 void main() {
   group('FrameComposer', () {
@@ -116,6 +119,79 @@ void main() {
         });
       });
     }
+
+    for (final frame in PhotoFrame.values.skip(1)) {
+      testWidgets('should cover nothing of the photo when using $frame', (
+        tester,
+      ) async {
+        await tester.runAsync(() async {
+          // Arrange
+          const size = ui.Size(270, 480);
+          final photo = await writeWidePhoto();
+          final output = '${folder.path}/out.png';
+          // Without the soft shadow along the edge.
+          final seen = FrameArt.of(
+            frame,
+            const PlayerCaption(),
+          )!.window(size).outerRect.deflate(14);
+
+          // Act
+          await const FrameComposer(size)
+              .writePhoto(Slide(path: photo, frame: frame), output);
+
+          // Assert
+          final image = await read(output);
+          final data = await image.toByteData();
+          final covered = [
+            for (var y = seen.top.ceil(); y < seen.bottom.floor(); y++)
+              for (var x = seen.left.ceil(); x < seen.right.floor(); x++)
+                if (data!.getUint8((y * image.width + x) * 4) < 250) (x, y),
+          ];
+          expect(covered, isEmpty);
+        });
+      });
+    }
+
+    testWidgets('should show the photo behind the film when it has holes', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        // Arrange
+        final photo = await writeWidePhoto();
+        final output = '${folder.path}/out.png';
+
+        // Act
+        await composer.writePhoto(
+          Slide(path: photo, frame: PhotoFrame.film),
+          output,
+        );
+
+        // Assert
+        final hole = await colorAt(await read(output), 5, 4);
+        expect(hole.r, greaterThan(hole.g + 0.2));
+      });
+    });
+
+    testWidgets('should show the edge of the photo when it was moved there', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        // Arrange
+        final photo = await writeWidePhoto();
+        final output = '${folder.path}/out.png';
+
+        // Act
+        await composer.writePhoto(
+          Slide(path: photo, position: const PhotoPosition(x: 1)),
+          output,
+        );
+
+        // Assert
+        final image = await read(output);
+        expect(await colorAt(image, 88, 80), blue);
+        expect(await colorAt(image, 2, 80), red);
+      });
+    });
 
     testWidgets('should show the card on the table when making a pile', (
       tester,

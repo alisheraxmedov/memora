@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import '../../domain/entities/photo_overlay.dart';
+import '../../domain/entities/photo_position.dart';
 import '../../domain/entities/polaroid_layout.dart';
 import '../../domain/entities/slide.dart';
 import '../../drawing/frames/frame_art.dart';
@@ -148,7 +149,7 @@ class FrameComposer {
     }
     final art = FrameArt.of(slide.frame, slide.caption);
     if (art == null) {
-      _drawCover(canvas, photo.image, target, paint);
+      _drawCover(canvas, photo.image, target, paint, slide.position);
     } else {
       final window = art.window(target.size);
       canvas
@@ -168,7 +169,7 @@ class FrameComposer {
       canvas
         ..save()
         ..clipRRect(window);
-      _drawCover(canvas, photo.image, window.outerRect, paint);
+      _drawCover(canvas, photo.image, window.outerRect, paint, slide.position);
       canvas.restore();
       art.paint(canvas, target.size);
       canvas.restore();
@@ -203,21 +204,25 @@ class FrameComposer {
     canvas.restore();
   }
 
+  /// Fills the [target] with the part of the photo at [position].
   static void _drawCover(
     ui.Canvas canvas,
     ui.Image photo,
     ui.Rect target,
-    ui.Paint paint,
-  ) {
+    ui.Paint paint, [
+    PhotoPosition position = const PhotoPosition(),
+  ]) {
     final scale = math.max(
       target.width / photo.width,
       target.height / photo.height,
     );
-    final source = ui.Rect.fromCenter(
-      center: ui.Offset(photo.width / 2, photo.height / 2),
-      width: target.width / scale,
-      height: target.height / scale,
-    );
+    final seen = target.size / scale;
+    final source =
+        ui.Offset(
+          (photo.width - seen.width) / 2 * (1 + position.x),
+          (photo.height - seen.height) / 2 * (1 + position.y),
+        ) &
+        seen;
     canvas.drawImageRect(photo, source, target, paint);
   }
 

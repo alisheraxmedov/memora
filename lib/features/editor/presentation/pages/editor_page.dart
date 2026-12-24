@@ -21,6 +21,7 @@ import '../widgets/editor_layout.dart';
 import '../widgets/editor_top_bar.dart';
 import '../widgets/export_ring.dart';
 import '../widgets/notice_banner.dart';
+import '../widgets/photo_mover.dart';
 import '../widgets/preview_player.dart';
 
 /// The whole app: one page whose parts move from stage to stage.
@@ -150,6 +151,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                         fit: StackFit.expand,
                         children: [
                           const PreviewPlayer(),
+                          if (stage == EditorStage.frame) const PhotoMover(),
                           if (stage == EditorStage.decor) const DecorPicture(),
                         ],
                       ),

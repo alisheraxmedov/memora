@@ -7,6 +7,7 @@ import 'look_view_model.dart';
 import 'music_view_model.dart';
 import 'overlays_view_model.dart';
 import 'photo_choices_view_model.dart';
+import 'photo_positions_view_model.dart';
 import 'photos_view_model.dart';
 import 'playback_view_model.dart';
 
@@ -85,6 +86,7 @@ class EditorViewModel extends Notifier<EditorStage> {
       ..invalidate(animationViewModelProvider)
       ..invalidate(lookViewModelProvider)
       ..invalidate(frameViewModelProvider)
+      ..invalidate(photoPositionsViewModelProvider)
       ..invalidate(overlaysViewModelProvider);
   }
 

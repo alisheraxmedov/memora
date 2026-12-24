@@ -7,9 +7,17 @@ import '../viewmodels/editor_view_model.dart';
 
 /// The title and the closing button that all sheets share.
 class SheetFrame extends ConsumerWidget {
-  const SheetFrame({super.key, required this.title, required this.child});
+  const SheetFrame({
+    super.key,
+    required this.title,
+    this.hint,
+    required this.child,
+  });
 
   final String title;
+
+  /// What can be done on the photo while the sheet is open.
+  final String? hint;
   final Widget child;
 
   @override
@@ -25,11 +33,30 @@ class SheetFrame extends ConsumerWidget {
           child: Row(
             children: [
               Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleLarge,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                      if (hint case final hint?)
+                        Text(
+                          hint,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
+                    ],
                   ),
                 ),
               ),

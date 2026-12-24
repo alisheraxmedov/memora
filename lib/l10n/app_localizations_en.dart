@@ -195,6 +195,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get frameNeon => 'Neon';
 
   @override
+  String get movePhotoHint => 'Drag the photo to place it';
+
+  @override
   String musicRepeats(String length) {
     return '$length · repeats until the video ends';
   }

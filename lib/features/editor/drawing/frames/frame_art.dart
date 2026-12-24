@@ -40,7 +40,8 @@ abstract class FrameArt {
   /// Where the photo is seen.
   RRect window(Size size);
 
-  /// Draws everything but the photo, over it.
+  /// Draws everything but the photo. Nothing of it may cover the [window], but
+  /// for a soft shadow along the edge.
   void paint(Canvas canvas, Size size);
 
   /// The size to measure by, so that a frame fits a box of any shape.

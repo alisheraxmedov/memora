@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../domain/entities/photo_position.dart';
 import '../../domain/entities/player_caption.dart';
 import '../../domain/entities/slide.dart';
 import '../../domain/entities/slideshow.dart';
@@ -9,6 +10,7 @@ import 'frame_view_model.dart';
 import 'look_view_model.dart';
 import 'music_view_model.dart';
 import 'overlays_view_model.dart';
+import 'photo_positions_view_model.dart';
 import 'photos_view_model.dart';
 
 /// Where in the time of a photo the music player frame stands.
@@ -19,6 +21,7 @@ const Duration _captionTime = Duration(seconds: 1);
 final slideshowProvider = Provider<Slideshow>((ref) {
   final photos = ref.watch(photosViewModelProvider.select((it) => it.photos));
   final animations = ref.watch(animationViewModelProvider);
+  final positions = ref.watch(photoPositionsViewModelProvider);
   final looks = ref.watch(lookViewModelProvider);
   final frames = ref.watch(frameViewModelProvider);
   final track = ref.watch(musicViewModelProvider.select((it) => it.track));
@@ -30,6 +33,7 @@ final slideshowProvider = Provider<Slideshow>((ref) {
       Slide(
         path: photo.path,
         animation: animations.of(photo.id),
+        position: positions[photo.id] ?? const PhotoPosition(),
         look: looks.of(photo.id),
         frame: frames.of(photo.id),
         caption: PlayerCaption(

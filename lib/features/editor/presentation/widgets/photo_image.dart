@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/photo_look.dart';
+import '../../domain/entities/photo_position.dart';
 import '../../drawing/frames/frame_art.dart';
 
 /// A photo from the phone filling its box, decoded no taller than
@@ -14,6 +15,7 @@ class PhotoImage extends StatelessWidget {
     required this.path,
     required this.decodeHeight,
     this.look = const PhotoLook(),
+    this.position = const PhotoPosition(),
   });
 
   static const int thumbnailHeight = 240;
@@ -27,12 +29,14 @@ class PhotoImage extends StatelessWidget {
   final String path;
   final int decodeHeight;
   final PhotoLook look;
+  final PhotoPosition position;
 
   @override
   Widget build(BuildContext context) {
     final image = Image(
       image: provider(path, decodeHeight),
       fit: BoxFit.cover,
+      alignment: Alignment(position.x, position.y),
       width: double.infinity,
       height: double.infinity,
       gaplessPlayback: true,

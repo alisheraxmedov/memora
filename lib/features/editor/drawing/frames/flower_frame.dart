@@ -8,7 +8,7 @@ import 'frame_art.dart';
 class FlowerFrame extends FrameArt {
   const FlowerFrame();
 
-  static const double _margin = 0.07;
+  static const double _margin = 0.125;
   static const Color _leaf = Color(0xFF6E9A6B);
   static const Color _darkLeaf = Color(0xFF3F6F52);
   static const Color _middle = Color(0xFFF7C948);
@@ -16,13 +16,16 @@ class FlowerFrame extends FrameArt {
   /// Where each flower is, counted from its corner towards the middle, its
   /// radius and its petals. All in parts of the unit.
   static const List<(double, double, double, Color)> _bunch = [
-    (0.09, 0.09, 0.085, Color(0xFFF08A9B)),
-    (0.23, 0.06, 0.058, Color(0xFFFFF4EC)),
-    (0.06, 0.24, 0.06, Color(0xFFFFC7A8)),
-    (0.34, 0.045, 0.038, Color(0xFFE86A7E)),
-    (0.045, 0.36, 0.04, Color(0xFFFFF4EC)),
-    (0.19, 0.17, 0.036, Color(0xFFB79CE0)),
+    (0.066, 0.066, 0.072, Color(0xFFF08A9B)),
+    (0.197, 0.06, 0.054, Color(0xFFFFF4EC)),
+    (0.06, 0.2, 0.054, Color(0xFFFFC7A8)),
+    (0.292, 0.06, 0.038, Color(0xFFE86A7E)),
+    (0.06, 0.298, 0.04, Color(0xFFFFF4EC)),
+    (0.364, 0.056, 0.028, Color(0xFFB79CE0)),
   ];
+
+  @override
+  bool get hasBackdrop => true;
 
   @override
   RRect window(Size size) {
@@ -33,10 +36,10 @@ class FlowerFrame extends FrameArt {
   @override
   void paint(Canvas canvas, Size size) {
     final unit = FrameArt.unit(size);
-    paintBody(canvas, size, Paint()..color = const Color(0xFFFAF3E7));
+    paintBody(canvas, size, Paint()..color = const Color(0xB3FAF3E7));
     paintInnerShadow(canvas, size);
     canvas.drawRRect(
-      FrameArt.inset(size, unit * _margin * 0.55, unit * 0.04),
+      FrameArt.inset(size, unit * _margin * 0.3, unit * 0.04),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = unit * 0.004
@@ -61,13 +64,13 @@ class FlowerFrame extends FrameArt {
       ..translate(corner.dx, corner.dy)
       ..scale(toRight * scale, toBottom * scale);
     for (final (x, y, angle, color) in const [
-      (0.43, 0.05, 0.05, _leaf),
-      (0.30, 0.10, 0.5, _darkLeaf),
-      (0.05, 0.46, 1.5, _leaf),
-      (0.11, 0.32, 1.05, _darkLeaf),
-      (0.22, 0.21, 0.8, _leaf),
-      (0.15, 0.03, 0.1, _darkLeaf),
-      (0.03, 0.15, 1.5, _leaf),
+      (0.43, 0.06, 0.1, _leaf),
+      (0.33, 0.032, -0.2, _darkLeaf),
+      (0.255, 0.09, 0.12, _leaf),
+      (0.135, 0.022, 0.1, _darkLeaf),
+      (0.06, 0.375, 1.45, _leaf),
+      (0.09, 0.262, 1.5, _darkLeaf),
+      (0.022, 0.135, 1.5, _leaf),
     ]) {
       _paintLeaf(canvas, Offset(x, y) * unit, unit * 0.13, angle, color);
     }
